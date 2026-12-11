@@ -26,7 +26,7 @@ npm run verify     # 타입 검사 + 테스트 + 빌드
 
 ## 배포 절차
 
-1. **Supabase** 새 프로젝트 → SQL Editor에서 `supabase/migrations/0001_init.sql` 실행
+1. **Supabase** 새 프로젝트 → SQL Editor에서 `supabase/migrations/0001_init.sql`, `0002_grants.sql` 을 순서대로 실행
 2. Authentication → Providers → Email: **Allow new users to sign up 끄기**
 3. Authentication → Users → 관리자 이메일 초대(Invite) → SQL Editor에서
    `insert into public.admins (user_id) select id from auth.users where email = '관리자 이메일';`
