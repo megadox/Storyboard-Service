@@ -28,9 +28,9 @@ npm run verify     # 타입 검사 + 테스트 + 빌드
 
 1. **Supabase** 새 프로젝트 → SQL Editor에서 `supabase/migrations/0001_init.sql`, `0002_grants.sql` 을 순서대로 실행
 2. Authentication → Providers → Email: **Allow new users to sign up 끄기**
-3. Authentication → Users → 관리자 이메일 초대(Invite) → SQL Editor에서
+3. Authentication → Users → Add user → Create new user(이메일·비밀번호, Auto Confirm 체크) → SQL Editor에서
    `insert into public.admins (user_id) select id from auth.users where email = '관리자 이메일';`
-4. Authentication → URL Configuration: Site URL `https://story.<도메인>`, Redirect URLs에 `https://story.<도메인>/admin/auth/callback`(로컬 테스트면 `http://localhost:3000/admin/auth/callback`도)
+4. Authentication → URL Configuration: Site URL `https://story.<도메인>` (로그인은 이메일+비밀번호. 비밀번호 변경은 Users 화면에서)
 5. **Vercel** 이 저장소 Import → 환경변수(`.env.example` 참고) 입력 → 배포
    - `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` 은 서버 전용. `NEXT_PUBLIC_` 를 붙이지 말 것
 6. Vercel → Domains → `story.<도메인>` 추가 → DNS(Cloudflare 등)에 CNAME `story` → `cname.vercel-dns.com` (Cloudflare면 프록시 끄기, DNS only)
