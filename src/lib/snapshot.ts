@@ -10,7 +10,7 @@
  */
 import { z } from "zod";
 
-/** 공개되면 안 되는 필드. 어디에 있든 발견되면 번들을 거부한다. */
+/** 공개되면 안 되는 필드. 어디에 있든 발견되면 번들을 거부한다. 공개 본문은 chapters[].text 로만 받는다. */
 export const FORBIDDEN_KEYS = [
   "raw_text", "rawText", "manuscript", "body", "evidence", "prompt", "prompts",
   "apiKey", "api_key", "provider", "jobs", "llm", "notes_private",
@@ -30,6 +30,8 @@ export const ChapterSchema = z.object({
   no: z.number().int().min(1),
   title: text(200),
   summary: text(4000).default(""),
+  /** 장 본문(공개 원고). 문단은 빈 줄로 구분 */
+  text: text(200000).optional(),
   scenes: z.array(SceneSchema).max(60).default([]),
 }).strict();
 

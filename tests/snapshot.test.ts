@@ -22,6 +22,12 @@ describe("parseSnapshot", () => {
     expect(r.ok).toBe(false);
     expect(findForbiddenKeys({ a: [{ evidence: 1 }], prompt: 2 })).toEqual(["$.a[0].evidence", "$.prompt"]);
   });
+  it("장 본문(text)을 받는다", () => {
+    const s = base();
+    s.chapters[0].text = "첫 문단\n\n둘째 문단";
+    const r = parseSnapshot(s);
+    expect(r.ok && r.snapshot.chapters[0].text).toBe("첫 문단\n\n둘째 문단");
+  });
   it("모르는 필드를 거부한다(strict)", () => {
     expect(parseSnapshot({ ...base(), extra: 1 }).ok).toBe(false);
   });

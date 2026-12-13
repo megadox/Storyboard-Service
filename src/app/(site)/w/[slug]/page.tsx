@@ -107,6 +107,14 @@ export default async function WorkPage({ params }: Props) {
                   </div>
                 </div>
               )}
+              {c.text && (
+                <details className="read">
+                  <summary>본문 읽기 <small>{c.text.replace(/\s/g, "").length.toLocaleString("ko-KR")}자</small></summary>
+                  <div className="prose">
+                    {c.text.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}
+                  </div>
+                </details>
+              )}
             </section>
           );
         })}
