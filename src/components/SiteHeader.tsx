@@ -9,6 +9,7 @@ export function SiteHeader({ light = false }: { light?: boolean }) {
         <small style={light ? { color: "#cdc7b9" } : undefined}>Storyboards</small>
       </Link>
       <nav style={light ? { color: "#e6e0d3" } : undefined}>
+        <Link href="/">홈</Link>
         <Link href="/#collection">작품</Link>
       </nav>
     </header>
