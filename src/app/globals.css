@@ -95,6 +95,7 @@ img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-ind
   .rchap>p{font-family:var(--serif);font-size:18px;line-height:2;color:var(--ink2);white-space:pre-line}
   .rchap>p+p{margin-top:1.1em}
   .rchap .anchor{scroll-margin-top:24px}
+  .rchap .sbreak{text-align:center;color:var(--gold);margin:36px 0;font-size:18px}
   .rchap figure{margin:40px 0}
   .rchap figure .img{aspect-ratio:16/10}
 

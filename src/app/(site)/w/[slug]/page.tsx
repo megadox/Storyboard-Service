@@ -105,6 +105,8 @@ export default async function WorkPage({ params }: Props) {
                 {weave(c).map((it, i) =>
                   it.kind === "p" ? (
                     <p key={i}>{it.text}</p>
+                  ) : it.kind === "break" ? (
+                    <div className="sbreak" key={i} aria-hidden>＊</div>
                   ) : (
                     <div className="anchor" id={sceneId(c.no, it.scene.no)} key={i}>
                       {it.scene.image && (
